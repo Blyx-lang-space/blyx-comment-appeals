@@ -2,7 +2,9 @@
 
 Preserve a moderation case ID across hiding, appeal, review and restoration.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Great grey owl.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- flag 71 hide 71 appeal 71 reverse 71
 ## Try the published project
 
 ```sh
-nest demo comment_appeals@0.1.1
+nest demo comment_appeals@0.1.2
 blyxc native-run comment_appeals-demo/main.blyx
 ```
 
-Install with `nest add comment_appeals@0.1.1` and import `vendor::comment_appeals::comment_appeals`.
+Install with `nest add comment_appeals@0.1.2` and import `vendor::comment_appeals::comment_appeals`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

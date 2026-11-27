@@ -2,7 +2,7 @@
   "name": "blyx-comment-appeals",
   "displayName": "Comment Appeals for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Preserve a moderation case ID across hiding, appeal, review and restoration.",
   "license": "MIT",
   "engines": {
