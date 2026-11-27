@@ -1,0 +1,37 @@
+use std::cli;
+use vendor::comment_appeals::comment_appeals;
+
+fn main() {
+    let mut state = comment_appeals_start();
+    state = comment_appeals_step(state, "flag", 71.0);
+    println!(comment_appeals_command(state));
+    state = comment_appeals_step(state, "hide", 71.0);
+    println!(comment_appeals_command(state));
+    state = comment_appeals_step(state, "appeal", 70.0);
+    println!(comment_appeals_command(state));
+    state = comment_appeals_step(state, "appeal", 71.0);
+    println!(comment_appeals_command(state));
+    state = comment_appeals_step(state, "reverse", 71.0);
+    println!(comment_appeals_command(state));
+    println!(len(comment_appeals_step([], "bad", 0.0)));
+    println!(comment_appeals_command(comment_appeals_step(comment_appeals_start(), "unrecognized", 0.0)));
+    println!(len(comment_appeals_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "flag");
+    events = args_push(events, "hide");
+    events = args_push(events, "appeal");
+    events = args_push(events, "reverse");
+    println!(comment_appeals_command(comment_appeals_replay(events, [71, 71, 71, 71])));
+    let branch_0 = comment_appeals_step([0, 0, 0], "flag", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && comment_appeals_command(branch_0) == "open_case");
+    let branch_1 = comment_appeals_step([1, 0, 0], "dismiss", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && comment_appeals_command(branch_1) == "leave_visible");
+    let branch_2 = comment_appeals_step([1, 0, 0], "hide", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && comment_appeals_command(branch_2) == "suppress");
+    let branch_3 = comment_appeals_step([3, 0, 0], "appeal", 0.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && comment_appeals_command(branch_3) == "request_second_review");
+    let branch_4 = comment_appeals_step([4, 0, 0], "uphold", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && comment_appeals_command(branch_4) == "keep_hidden");
+    let branch_5 = comment_appeals_step([4, 0, 0], "reverse", 0.0);
+    println!(at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && comment_appeals_command(branch_5) == "restore");
+}

@@ -1,0 +1,27 @@
+{
+  "comment_appeals_start": {
+    "prefix": "comment_appeals_start",
+    "body": "comment_appeals_start()",
+    "description": "Comment Appeals \u00b7 Preserve a moderation case ID across hiding, appeal, review and restoration."
+  },
+  "comment_appeals_step": {
+    "prefix": "comment_appeals_step",
+    "body": "comment_appeals_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Comment Appeals \u00b7 Preserve a moderation case ID across hiding, appeal, review and restoration."
+  },
+  "comment_appeals_command": {
+    "prefix": "comment_appeals_command",
+    "body": "comment_appeals_command(${1:snapshot})",
+    "description": "Comment Appeals \u00b7 Preserve a moderation case ID across hiding, appeal, review and restoration."
+  },
+  "comment_appeals_replay": {
+    "prefix": "comment_appeals_replay",
+    "body": "comment_appeals_replay(${1:events}, ${2:values})",
+    "description": "Comment Appeals \u00b7 Preserve a moderation case ID across hiding, appeal, review and restoration."
+  },
+  "Import comment_appeals": {
+    "prefix": "use_comment_appeals",
+    "body": "use vendor::comment_appeals::comment_appeals;",
+    "description": "Import the installed Comment Appeals module"
+  }
+}
