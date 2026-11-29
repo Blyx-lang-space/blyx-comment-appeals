@@ -8,6 +8,9 @@ Publishing and collaboration · framework · 0.1.2
 
 Framework bird: Great grey owl.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-comment-appeals](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-comment-appeals.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-comment-appeals)
+
 ## Drive the workflow
 
 Start with `comment_appeals_start()`. For each event call `comment_appeals_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `comment_appeals_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
