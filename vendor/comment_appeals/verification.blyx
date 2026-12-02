@@ -1,0 +1,59 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use comment_appeals;
+
+pub fn comment_appeals_verify_install() -> i64 {
+    let mut state = comment_appeals_start();
+    state = comment_appeals_step(state, "flag", 71.0);
+    if (comment_appeals_command(state)) != "open_case" { return 1; }
+    state = comment_appeals_step(state, "hide", 71.0);
+    if (comment_appeals_command(state)) != "suppress" { return 2; }
+    state = comment_appeals_step(state, "appeal", 70.0);
+    if (comment_appeals_command(state)) != "reject" { return 3; }
+    state = comment_appeals_step(state, "appeal", 71.0);
+    if (comment_appeals_command(state)) != "request_second_review" { return 4; }
+    state = comment_appeals_step(state, "reverse", 71.0);
+    if (comment_appeals_command(state)) != "restore" { return 5; }
+    if (len(comment_appeals_step([], "bad", 0.0))) != 0 { return 6; }
+    if (comment_appeals_command(comment_appeals_step(comment_appeals_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(comment_appeals_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "flag");
+    events = args_push(events, "hide");
+    events = args_push(events, "appeal");
+    events = args_push(events, "reverse");
+    if (comment_appeals_command(comment_appeals_replay(events, [71, 71, 71, 71]))) != "restore" { return 9; }
+    let branch_0 = comment_appeals_step([0, 0, 0], "flag", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && comment_appeals_command(branch_0) == "open_case") != true { return 10; }
+    let branch_1 = comment_appeals_step([1, 0, 0], "dismiss", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && comment_appeals_command(branch_1) == "leave_visible") != true { return 11; }
+    let branch_2 = comment_appeals_step([1, 0, 0], "hide", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && comment_appeals_command(branch_2) == "suppress") != true { return 12; }
+    let branch_3 = comment_appeals_step([3, 0, 0], "appeal", 0.0);
+    if (at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && comment_appeals_command(branch_3) == "request_second_review") != true { return 13; }
+    let branch_4 = comment_appeals_step([4, 0, 0], "uphold", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && comment_appeals_command(branch_4) == "keep_hidden") != true { return 14; }
+    let branch_5 = comment_appeals_step([4, 0, 0], "reverse", 0.0);
+    if (at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && comment_appeals_command(branch_5) == "restore") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn comment_appeals_check_name(code: i64) -> str {
+    if code == 1 { return "flag 71.0: open_case"; }
+    if code == 2 { return "hide 71.0: suppress"; }
+    if code == 3 { return "appeal 70.0: reject"; }
+    if code == 4 { return "appeal 71.0: request_second_review"; }
+    if code == 5 { return "reverse 71.0: restore"; }
+    if code == 6 { return "len(comment_appeals_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "comment_appeals_command(comment_appeals_step(comment_appeals_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(comment_appeals_replay(args_new(), [1]))"; }
+    if code == 9 { return "comment_appeals_command(comment_appeals_replay(events, [71, 71, 71, 71]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && comment_appeals_command(branch_0) == \"open_case\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && comment_appeals_command(branch_1) == \"leave_visible\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && comment_appeals_command(branch_2) == \"suppress\""; }
+    if code == 13 { return "at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && comment_appeals_command(branch_3) == \"request_second_review\""; }
+    if code == 14 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && comment_appeals_command(branch_4) == \"keep_hidden\""; }
+    if code == 15 { return "at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && comment_appeals_command(branch_5) == \"restore\""; }
+    ""
+}
