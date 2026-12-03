@@ -1,0 +1,13 @@
+use std::cli;
+use comment_appeals;
+use batch;
+
+fn main() {
+    let first = comment_appeals_replay_chunk(comment_appeals_start(), args_push(args_push(args_new(), "flag"), "unrecognized"), [71.0, 0]);
+    let checkpoint = comment_appeals_resume(first);
+    let tail = comment_appeals_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "hide"), "appeal"), "reverse"), [71.0, 71.0, 71.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(comment_appeals_command(checkpoint));
+    println!(comment_appeals_command(comment_appeals_resume(tail)));
+}
